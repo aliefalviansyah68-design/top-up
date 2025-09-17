@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Up FF & ML</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+    header h1 { margin: 0; font-size: 2rem; }
+    header p { margin: 5px 0 0; font-size: 1rem; }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .form-box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+    .form-box h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+    label { display: block; margin-top: 10px; font-size: 0.9rem; }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      background: #25D366;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #1ebd5a; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      background: #222;
+      color: #bbb;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Top Up Game FF & ML</h1>
+    <p>Isi data, pilih paket, dan order langsung via WhatsApp ✅</p>
+  </header>
+
+  <div class="container">
+
+    <div class="form-box">
+      <h2>Form Order</h2>
+      <form onsubmit="return sendToWa()">
+        <label for="game">Pilih Game:</label>
+        <select id="game" required>
+          <option value="">-- Pilih Game --</option>
+          <option value="Free Fire">Free Fire</option>
+          <option value="Mobile Legends">Mobile Legends</option>
+        </select>
+
+        <label for="idgame">ID Game:</label>
+        <input type="text" id="idgame" required>
+
+        <label for="server">Server (ML isi, FF kosongkan):</label>
+        <input type="text" id="server">
+
+        <label for="paket">Pilih Paket Diamonds:</label>
+        <select id="paket" required>
+          <option value="">-- Pilih Paket --</option>
+          <!-- Free Fire -->
+          <optgroup label="Free Fire">
+            <option value="50 Diamonds - Rp10.000">50 Diamonds - Rp10.000</option>
+            <option value="100 Diamonds - Rp15.000">100 Diamonds - Rp15.000</option>
+            <option value="210 Diamonds - Rp30.000">210 Diamonds - Rp30.000</option>
+            <option value="355 Diamonds - Rp50.000">355 Diamonds - Rp50.000</option>
+            <option value="720 Diamonds - Rp100.000">720 Diamonds - Rp100.000</option>
+            <option value="1450 Diamonds - Rp200.000">1450 Diamonds - Rp200.000</option>
+            <option value="2180 Diamonds - Rp300.000">2180 Diamonds - Rp300.000</option>
+            <option value="3640 Diamonds - Rp500.000">3640 Diamonds - Rp500.000</option>
+          </optgroup>
+          <!-- Mobile Legends -->
+          <optgroup label="Mobile Legends">
+            <option value="86 Diamonds - Rp20.000">86 Diamonds - Rp20.000</option>
+            <option value="172 Diamonds - Rp40.000">172 Diamonds - Rp40.000</option>
+            <option value="257 Diamonds - Rp60.000">257 Diamonds - Rp60.000</option>
+            <option value="344 Diamonds - Rp80.000">344 Diamonds - Rp80.000</option>
+            <option value="514 Diamonds - Rp120.000">514 Diamonds - Rp120.000</option>
+            <option value="706 Diamonds - Rp160.000">706 Diamonds - Rp160.000</option>
+            <option value="1412 Diamonds - Rp300.000">1412 Diamonds - Rp300.000</option>
+            <option value="2195 Diamonds - Rp450.000">2195 Diamonds - Rp450.000</option>
+            <option value="3688 Diamonds - Rp750.000">3688 Diamonds - Rp750.000</option>
+          </optgroup>
+        </select>
+
+        <button type="submit">Order Sekarang</button>
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 Top Up FF & ML | Semua order diproses via WhatsApp
+  </footer>
+
+  <script>
+    function sendToWa() {
+      let game = document.getElementById("game").value;
+      let id = document.getElementById("idgame").value;
+      let server = document.getElementById("server").value;
+      let paket = document.getElementById("paket").value;
+
+      let url = "https://wa.me/6283117647992?text=" 
+        + "Halo Admin,%0ASaya mau order top up:%0A"
+        + "Game: " + game + "%0A"
+        + "ID: " + id + "%0A"
+        + "Server: " + (server ? server : "-") + "%0A"
+        + "Paket: " + paket;
+
+      window.open(url, "_blank");
+      return false;
+    }
+  </script>
+
+</body>
+</html>
